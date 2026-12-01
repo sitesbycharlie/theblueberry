@@ -39,6 +39,11 @@
 <link rel="icon" type="image/x-icon" href="favicon.ico">
 <link rel="shortcut icon" type="image/x-icon" href="favicon.ico">
 
+<!-- Font performance -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<meta name="theme-color" content="#1E2E50">
+
 <!-- Preload hero image for faster load -->
 <link rel="preload" as="image" href="hero.jpg">
 
@@ -105,6 +110,9 @@
   }
 
   html { scroll-behavior: smooth; }
+  .visually-hidden { position:absolute !important; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+  .skip-link { position:absolute; left:-9999px; top:auto; width:1px; height:1px; overflow:hidden; }
+  .skip-link:focus { position:fixed; top:0; left:0; width:auto; height:auto; overflow:visible; z-index:9999; padding:0.75rem 1.25rem; background:#1E2E50; color:#fff; font-size:0.85rem; text-decoration:none; }
 
   body {
     font-family: 'Jost', sans-serif;
@@ -958,6 +966,7 @@
 </style>
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 
 <!-- NAV -->
 <nav id="nav">
