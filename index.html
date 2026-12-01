@@ -1,9 +1,17 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-KB3B5ZD26C"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-KB3B5ZD26C');
+</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>The Blueberry Tearooms | Café & Restaurant, Donegal Town</title>
+<title>The Blueberry Tearoom</title>
 
 <!-- SEO Meta -->
 <meta name="description" content="The Blueberry Tearooms & Restaurant — family owned since 1993. Serving homemade breakfast, lunch, fresh scones and desserts on Castle Street, Donegal Town. Mon–Sat 9am–6pm.">
@@ -14,39 +22,33 @@
 
 <!-- Open Graph (WhatsApp, Facebook, iMessage previews) -->
 <meta property="og:type" content="restaurant">
-<meta property="og:title" content="The Blueberry Tearooms — Donegal Town">
+<meta property="og:title" content="The Blueberry Tearoom — Donegal Town">
 <meta property="og:description" content="Family owned since 1993. Homemade breakfast, lunch, fresh scones & desserts on Castle Street, Donegal Town. Mon–Sat 9am–6pm.">
-<meta property="og:image" content="https://theblueberrytearooms.ie/og-image.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="The Blueberry Tearooms shopfront on Castle Street, Donegal Town">
+<meta property="og:image" content="https://theblueberrytearooms.ie/hero.jpg">
 <meta property="og:url" content="https://theblueberrytearooms.ie/">
 <meta property="og:site_name" content="The Blueberry Tearooms">
 <meta property="og:locale" content="en_IE">
 
 <!-- Twitter Card -->
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="The Blueberry Tearooms — Donegal Town">
+<meta name="twitter:title" content="The Blueberry Tearoom — Donegal Town">
 <meta name="twitter:description" content="Family owned since 1993. Homemade food, fresh scones & desserts. Castle Street, Donegal Town.">
-<meta name="twitter:image" content="https://theblueberrytearooms.ie/og-image.jpg">
+<meta name="twitter:image" content="https://theblueberrytearooms.ie/hero.jpg">
 
 <!-- Favicon -->
 <link rel="icon" type="image/x-icon" href="favicon.ico">
 <link rel="shortcut icon" type="image/x-icon" href="favicon.ico">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="theme-color" content="#1E2E50">
 
 <!-- Preload hero image for faster load -->
-<link rel="preload" as="image" href="hero.webp" type="image/webp">
+<link rel="preload" as="image" href="hero.jpg">
 
 <!-- Structured Data (JSON-LD) — tells Google exactly what this business is -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "Restaurant",
-  "name": "The Blueberry Tearooms",
-  "alternateName": "The Blueberry Tea Room",
-  "image": ["https://theblueberrytearooms.ie/og-image.jpg", "https://theblueberrytearooms.ie/hero.jpg"],
+  "name": "The Blueberry Tearooms & Restaurant",
+  "image": "https://theblueberrytearooms.ie/hero.jpg",
   "url": "https://theblueberrytearooms.ie/",
   "telephone": "+353749722933",
   "address": {
@@ -68,18 +70,10 @@
       "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],
       "opens": "09:00",
       "closes": "18:00"
-    },
-    {
-      "@type": "OpeningHoursSpecification",
-      "dayOfWeek": ["Sunday"],
-      "opens": "00:00",
-      "closes": "00:00"
     }
   ],
   "servesCuisine": ["Irish", "Café", "Breakfast", "Lunch"],
-  "priceRange": "€€",
-  "hasMenu": "https://theblueberrytearooms.ie/#menu",
-  "acceptsReservations": true,
+  "priceRange": "€",
   "description": "Family owned and run since 1993. Serving homemade breakfast, lunch, fresh scones and desserts in the heart of Donegal Town.",
   "foundingDate": "1993",
   "founder": [
@@ -93,7 +87,6 @@
 }
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -106,7 +99,7 @@
     --blueberry-deep: #1E2E50;
     --blueberry-pale: #EEF1F8;
     --warm-text: #2A2018;
-    --muted: #6B6357;
+    --muted: #7A7265;
     --accent: #8B6E9A;
     --gold: #B8963A;
   }
@@ -224,9 +217,6 @@
     background:
       linear-gradient(to bottom, rgba(18,26,48,0.15) 0%, rgba(18,26,48,0.45) 100%),
       url('hero.jpg') center 70%/cover no-repeat;
-    background:
-      linear-gradient(to bottom, rgba(18,26,48,0.15) 0%, rgba(18,26,48,0.45) 100%),
-      image-set(url('hero.webp') type('image/webp'), url('hero.jpg') type('image/jpeg')) center 70%/cover no-repeat;
     transform-origin: center center;
     will-change: transform;
   }
@@ -235,7 +225,7 @@
     color: rgba(255,255,255,0.6); margin-bottom: 1.2rem;
     font-family: 'Jost', sans-serif; font-weight: 400;
   }
-  .visually-hidden { position:absolute !important; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+  .hero h1 { display: none; }
   .hero-sub {
     font-family: 'Cormorant Garamond', serif;
     font-size: clamp(1.6rem, 4vw, 2.8rem);
@@ -327,8 +317,9 @@
   }
   .intro-img-inner {
     position: absolute; inset: -15%;
-    background: url('our-story.jpg') center/cover no-repeat;
-    background: image-set(url('our-story.webp') type('image/webp'), url('our-story.jpg') type('image/jpeg')) center/cover no-repeat;
+    background: url('our-story.jpg'), url('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=900&q=80');
+    background-size: cover;
+    background-position: center;
     will-change: transform;
   }
 
@@ -567,7 +558,6 @@
   .map-bg-inner {
     position: absolute; inset: -15%;
     background: url('map-bg.jpg') center/cover no-repeat;
-    background: image-set(url('map-bg.webp') type('image/webp'), url('map-bg.jpg') type('image/jpeg')) center/cover no-repeat;
     will-change: transform;
   }
   .map-overlay {
@@ -610,11 +600,11 @@
   }
   .footer-brand .logo em { font-style: italic; color: #B8C8E8; }
   .footer-brand p {
-    font-size: 0.82rem; color: rgba(255,255,255,0.6); line-height: 1.8; max-width: 280px;
+    font-size: 0.82rem; color: rgba(255,255,255,0.45); line-height: 1.8; max-width: 280px;
   }
-  .footer-col .footer-heading {
+  .footer-col h5 {
     font-size: 0.6rem; letter-spacing: 0.3em; text-transform: uppercase;
-    color: rgba(255,255,255,0.6); margin-bottom: 1.5rem; font-weight: 400;
+    color: rgba(255,255,255,0.3); margin-bottom: 1.5rem; font-weight: 400;
   }
   .footer-col ul { list-style: none; }
   .footer-col ul li { margin-bottom: 0.8rem; }
@@ -634,14 +624,14 @@
     font-family: 'Jost', sans-serif;
   }
   .footer-credit a {
-    color: rgba(255,255,255,0.7);
+    color: rgba(255,255,255,0.35);
     text-decoration: none;
     transition: color 0.2s;
   }
-  .footer-credit a:hover { color: #fff; }
-  .footer-bottom p { font-size: 0.72rem; color: rgba(255,255,255,0.6); }
+  .footer-credit a:hover { color: rgba(255,255,255,0.7); }
+  .footer-bottom p { font-size: 0.72rem; color: rgba(255,255,255,0.25); }
   .footer-social { display: flex; gap: 1.5rem; }
-  .footer-social a { font-size: 0.72rem; color: rgba(255,255,255,0.7); text-decoration: none; letter-spacing: 0.1em; transition: color 0.2s; }
+  .footer-social a { font-size: 0.72rem; color: rgba(255,255,255,0.35); text-decoration: none; letter-spacing: 0.1em; transition: color 0.2s; }
   .footer-social a:hover { color: white; }
 
   /* MOBILE NAV */
@@ -723,9 +713,6 @@
       background:
         linear-gradient(to bottom, rgba(18,26,48,0.1) 0%, rgba(18,26,48,0.55) 100%),
         url('hero.jpg') center 70%/cover no-repeat;
-      background:
-        linear-gradient(to bottom, rgba(18,26,48,0.1) 0%, rgba(18,26,48,0.55) 100%),
-        image-set(url('hero.webp') type('image/webp'), url('hero.jpg') type('image/jpeg')) center 70%/cover no-repeat;
     }
   }
     from { opacity: 0; transform: translateY(16px); }
@@ -841,7 +828,6 @@
     .gallery-swipe-hint svg { color: var(--muted); }
   }
   .gallery-swipe-hint { display: none; }
-  .accordion-heading { font: inherit; }
   .accordion-trigger {
     width: 100%; display: flex; justify-content: space-between; align-items: center;
     padding: 1.3rem 0; background: none; border: none; cursor: pointer;
@@ -915,7 +901,7 @@
     .footer-brand { text-align: center; }
     .footer-brand p { max-width: 100%; margin: 0 auto; }
     .footer-col { text-align: center; }
-    .footer-col .footer-heading { text-align: center; }
+    .footer-col h5 { text-align: center; }
     .footer-col ul { padding: 0; }
     .footer-col ul li { text-align: center; }
     footer { padding: 4rem 1.5rem 2rem; }
@@ -969,39 +955,9 @@
     .hero-sub { font-size: 1.2rem; }
     .review-card.featured { padding: 1.5rem 1rem; }
   }
-
-  /* GALLERY PICTURE WRAPPER */
-  .gallery-item picture { display:block; width:100%; height:100%; }
-
-  /* SKIP LINK */
-  .skip-link {
-    position: absolute;
-    left: -9999px;
-    top: auto;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    z-index: -1;
-  }
-  .skip-link:focus {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: auto;
-    height: auto;
-    overflow: visible;
-    z-index: 9999;
-    padding: 0.75rem 1.25rem;
-    background: var(--blueberry-deep);
-    color: white;
-    font-size: 0.85rem;
-    letter-spacing: 0.05em;
-    text-decoration: none;
-  }
 </style>
 </head>
 <body>
-<a class="skip-link" href="#main">Skip to content</a>
 
 <!-- NAV -->
 <nav id="nav">
@@ -1013,14 +969,14 @@
     <li><a href="#visit">Visit Us</a></li>
     <li><a href="tel:+353749722933" class="nav-reserve">Call to Book</a></li>
   </ul>
-  <button class="hamburger" id="hamburger" aria-label="Menu" aria-controls="mobileMenu" aria-expanded="false">
+  <button class="hamburger" id="hamburger" aria-label="Menu">
     <span></span><span></span><span></span>
   </button>
 </nav>
 
 <!-- MOBILE MENU -->
 <div class="mobile-menu" id="mobileMenu">
-  <button class="mobile-close" id="mobileClose" aria-label="Close menu"><span aria-hidden="true">✕</span></button>
+  <button class="mobile-close" id="mobileClose">✕</button>
   <a href="#about" onclick="closeMobile()">About</a>
   <a href="#menu" onclick="closeMobile()">Menu</a>
   <a href="#gallery" onclick="closeMobile()">Gallery</a>
@@ -1028,14 +984,12 @@
   <a href="tel:+353749722933">+353 74 972 2933</a>
 </div>
 
-<main id="main" tabindex="-1">
 <!-- HERO -->
 <section class="hero" id="hero">
   <div class="hero-bg" id="heroBg"></div>
   <div class="hero-content">
-    <h1 class="visually-hidden">The Blueberry Tearooms, Donegal Town</h1>
     <div class="hero-logo-ring">
-      <img src="blueberry-tea-rooms-logo.png" alt="The Blueberry Tearooms logo" class="hero-logo-img" width="236" height="236" decoding="async" onerror="this.style.display='none'" />
+      <img src="blueberry-tea-rooms-logo.png" alt="The Blueberry Tearooms Logo" class="hero-logo-img" onerror="this.style.display='none'" />
     </div>
     <p class="hero-eyebrow">Donegal Town · Est. 1993</p>
     <p class="hero-sub">Homemade food, warm hospitality &amp; the finest scones in Donegal</p>
@@ -1044,7 +998,7 @@
         <span>View Our Menu</span>
         <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 7h12M7 1l6 6-6 6" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </a>
-      <a href="https://maps.google.com/?q=The+Blueberry+Tea+Room,+Castle+Street,+Donegal+Town,+F94+AH75" target="_blank" rel="noopener noreferrer" class="btn-outline">
+      <a href="https://maps.google.com/?q=The+Blueberry+Tea+Room,+Castle+Street,+Donegal+Town,+F94+AH75" target="_blank" class="btn-outline">
         <span>Find Us</span>
         <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 11L11 1M11 1H4M11 1v7" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </a>
@@ -1097,75 +1051,75 @@
       <h2>Our <em>Menu</em></h2>
     </div>
     <p style="font-size:0.78rem; color: var(--muted); max-width: 340px; line-height:1.7; text-align:right;">
-      All dishes are made fresh each morning using local Donegal ingredients. Dietary needs accommodated — just ask.<br><br>Key: V vegetarian · GF gluten-free · AGF available gluten-free
+      All dishes are made fresh each morning using local Donegal ingredients. Dietary needs accommodated — just ask.
     </p>
   </div>
 
   <!-- DESKTOP TABS -->
-  <div class="menu-tabs" id="menuTabs" role="tablist">
-    <button class="menu-tab active" role="tab" aria-selected="true" aria-controls="tab-breakfast" id="tabbtn-breakfast" onclick="switchTab('breakfast', this)">Breakfast</button>
-    <button class="menu-tab" role="tab" aria-selected="false" aria-controls="tab-lunch" id="tabbtn-lunch" onclick="switchTab('lunch', this)">Lunch</button>
-    <button class="menu-tab" role="tab" aria-selected="false" aria-controls="tab-bakes" id="tabbtn-bakes" onclick="switchTab('bakes', this)">Bakes & Tea</button>
-    <button class="menu-tab" role="tab" aria-selected="false" aria-controls="tab-specials" id="tabbtn-specials" onclick="switchTab('specials', this)">Daily Specials</button>
-    <button class="menu-tab" role="tab" aria-selected="false" aria-controls="tab-kids" id="tabbtn-kids" onclick="switchTab('kids', this)">Kids Menu</button>
+  <div class="menu-tabs" id="menuTabs">
+    <button class="menu-tab active" onclick="switchTab('breakfast', this)">Breakfast</button>
+    <button class="menu-tab" onclick="switchTab('lunch', this)">Lunch</button>
+    <button class="menu-tab" onclick="switchTab('bakes', this)">Bakes & Tea</button>
+    <button class="menu-tab" onclick="switchTab('specials', this)">Daily Specials</button>
+    <button class="menu-tab" onclick="switchTab('kids', this)">Kids Menu</button>
   </div>
 
   <!-- MOBILE ACCORDION -->
   <div class="menu-accordion" id="menuAccordion" style="display:none;">
 
     <div class="accordion-item">
-      <h3 class="accordion-heading"><button class="accordion-trigger" id="acc-btn-breakfast" aria-expanded="false" aria-controls="acc-breakfast" onclick="toggleAccordion('acc-breakfast', this)">
+      <button class="accordion-trigger" onclick="toggleAccordion('acc-breakfast', this)">
         <span>Breakfast</span>
         <svg class="accordion-chevron" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 6l5 5 5-5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </button></h3>
-      <div class="accordion-body" id="acc-breakfast" role="region" aria-labelledby="acc-btn-breakfast">
+      </button>
+      <div class="accordion-body" id="acc-breakfast">
         <div class="accordion-body-inner" id="acc-breakfast-content"></div>
       </div>
     </div>
 
     <div class="accordion-item">
-      <h3 class="accordion-heading"><button class="accordion-trigger" id="acc-btn-lunch" aria-expanded="false" aria-controls="acc-lunch" onclick="toggleAccordion('acc-lunch', this)">
+      <button class="accordion-trigger" onclick="toggleAccordion('acc-lunch', this)">
         <span>Lunch</span>
         <svg class="accordion-chevron" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 6l5 5 5-5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </button></h3>
-      <div class="accordion-body" id="acc-lunch" role="region" aria-labelledby="acc-btn-lunch">
+      </button>
+      <div class="accordion-body" id="acc-lunch">
         <div class="accordion-body-inner" id="acc-lunch-content"></div>
       </div>
     </div>
 
     <div class="accordion-item">
-      <h3 class="accordion-heading"><button class="accordion-trigger" id="acc-btn-bakes" aria-expanded="false" aria-controls="acc-bakes" onclick="toggleAccordion('acc-bakes', this)">
+      <button class="accordion-trigger" onclick="toggleAccordion('acc-bakes', this)">
         <span>Bakes & Tea</span>
         <svg class="accordion-chevron" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 6l5 5 5-5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </button></h3>
-      <div class="accordion-body" id="acc-bakes" role="region" aria-labelledby="acc-btn-bakes">
+      </button>
+      <div class="accordion-body" id="acc-bakes">
         <div class="accordion-body-inner" id="acc-bakes-content"></div>
       </div>
     </div>
 
     <div class="accordion-item">
-      <h3 class="accordion-heading"><button class="accordion-trigger" id="acc-btn-specials" aria-expanded="false" aria-controls="acc-specials" onclick="toggleAccordion('acc-specials', this)">
+      <button class="accordion-trigger" onclick="toggleAccordion('acc-specials', this)">
         <span>Daily Specials</span>
         <svg class="accordion-chevron" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 6l5 5 5-5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </button></h3>
-      <div class="accordion-body" id="acc-specials" role="region" aria-labelledby="acc-btn-specials">
+      </button>
+      <div class="accordion-body" id="acc-specials">
         <div class="accordion-body-inner" id="acc-specials-content"></div>
       </div>
     </div>
 
     <div class="accordion-item">
-      <h3 class="accordion-heading"><button class="accordion-trigger" id="acc-btn-kids" aria-expanded="false" aria-controls="acc-kids" onclick="toggleAccordion('acc-kids', this)">
+      <button class="accordion-trigger" onclick="toggleAccordion('acc-kids', this)">
         <span>Kids Menu</span>
         <svg class="accordion-chevron" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 6l5 5 5-5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </button></h3>
-      <div class="accordion-body" id="acc-kids" role="region" aria-labelledby="acc-btn-kids">
+      </button>
+      <div class="accordion-body" id="acc-kids">
         <div class="accordion-body-inner" id="acc-kids-content"></div>
       </div>
     </div>
 
   </div>
 
-  <div class="menu-panel active" id="tab-breakfast" role="tabpanel" aria-labelledby="tabbtn-breakfast">
+  <div class="menu-panel active" id="tab-breakfast">
     <div class="menu-col">
       <div class="menu-subsection-label">Light Bites</div>
       <div class="menu-item">
@@ -1185,14 +1139,13 @@
       <div class="menu-item">
         <div class="item-info">
           <h4>Butter Scones</h4>
-          <p>Just out of the oven, with Ruperta's home-made jam (add cream for €0.30 extra)</p>
+          <p>Just out of the oven, with Ruperta's home-made jam (add cream for 30c extra)</p>
         </div>
         <span class="item-price">€3.20</span>
       </div>
       <div class="menu-item">
         <div class="item-info">
           <h4>Franck's Sourdough Toast</h4>
-          <!-- TODO(client): confirm spelling "Franck's" -->
           <p>With homemade jam or honey</p>
         </div>
         <span class="item-price">€2.50</span>
@@ -1225,8 +1178,7 @@
       <div class="menu-item">
         <div class="item-info">
           <h4>Pancakes</h4>
-          <p>With maple syrup and fresh fruit. With bacon: €11.95</p>
-          <!-- TODO(client): confirm pancake with bacon price is €11.95 -->
+          <p>With maple syrup and fresh fruit — add bacon for €11.95</p>
         </div>
         <span class="item-price">€9.95</span>
       </div>
@@ -1284,7 +1236,7 @@
   </div>
 
   <!-- LUNCH — full menu from images 2 & 3 -->
-  <div class="menu-panel" id="tab-lunch" role="tabpanel" aria-labelledby="tabbtn-lunch">
+  <div class="menu-panel" id="tab-lunch">
     <div class="menu-col">
       <div class="menu-subsection-label">Homemade Soups</div>
       <div class="menu-item">
@@ -1361,7 +1313,7 @@
       <div class="menu-subsection-label" style="margin-top:1.5rem;">Pastas <span class="menu-tag">AGF</span></div>
       <div class="menu-item">
         <div class="item-info">
-          <h4>Penne with Chicken, Bacon, Broccoli, Sun-dried Tomatoes & Olives</h4>
+          <h4>Penne with Chicken, Bacon, Broccoli, Sundried Tomatoes & Olives</h4>
           <p>In a light garlic tomato cream sauce — served with fresh parmesan and garlic bread</p>
         </div>
         <span class="item-price">see board</span>
@@ -1446,8 +1398,7 @@
       <div class="menu-item">
         <div class="item-info">
           <h4>Apple Pie</h4>
-          <p>All our desserts are made in-house at The Blueberry Tearooms</p>
-          <!-- TODO(client): confirm desserts are made on the premises -->
+          <p>All our desserts are made in The Blueberry Restaurant</p>
         </div>
         <span class="item-price">see board</span>
       </div>
@@ -1474,7 +1425,7 @@
   </div>
 
   <!-- DRINKS & BAKES -->
-  <div class="menu-panel" id="tab-bakes" role="tabpanel" aria-labelledby="tabbtn-bakes">
+  <div class="menu-panel" id="tab-bakes">
     <div class="menu-col">
       <div class="menu-subsection-label">Freshly Made Sandwiches & Toasties</div>
       <div class="menu-item">
@@ -1484,78 +1435,77 @@
         </div>
         <span class="item-price">see board</span>
       </div>
-      <!-- TODO(client): add prices for all beverages below -->
       <div class="menu-subsection-label" style="margin-top:1.5rem;">Beverages</div>
       <div class="menu-item">
         <div class="item-info"><h4>Pot of Tea / Person</h4><p>Special & herbal teas also available</p></div>
-        <span class="item-price"><!-- TODO(client): price -->—</span>
+        <span class="item-price">—</span>
       </div>
       <div class="menu-item">
         <div class="item-info"><h4>Freshly Brewed Coffee</h4></div>
-        <span class="item-price"><!-- TODO(client): price -->—</span>
+        <span class="item-price">—</span>
       </div>
       <div class="menu-item">
         <div class="item-info"><h4>White Coffee</h4></div>
-        <span class="item-price"><!-- TODO(client): price -->—</span>
+        <span class="item-price">—</span>
       </div>
       <div class="menu-item">
         <div class="item-info"><h4>Americano</h4></div>
-        <span class="item-price"><!-- TODO(client): price -->—</span>
+        <span class="item-price">—</span>
       </div>
       <div class="menu-item">
         <div class="item-info"><h4>Espresso — Double Shot</h4></div>
-        <span class="item-price"><!-- TODO(client): price -->—</span>
+        <span class="item-price">—</span>
       </div>
       <div class="menu-item">
         <div class="item-info"><h4>Cappuccino — Double Shot</h4></div>
-        <span class="item-price"><!-- TODO(client): price -->—</span>
+        <span class="item-price">—</span>
       </div>
       <div class="menu-item">
         <div class="item-info"><h4>Latte — Double Shot</h4></div>
-        <span class="item-price"><!-- TODO(client): price -->—</span>
+        <span class="item-price">—</span>
       </div>
       <div class="menu-item">
         <div class="item-info"><h4>Flat White — Double Shot</h4></div>
-        <span class="item-price"><!-- TODO(client): price -->—</span>
+        <span class="item-price">—</span>
       </div>
       <div class="menu-item">
         <div class="item-info"><h4>Flavoured Coffee / Mocha</h4></div>
-        <span class="item-price"><!-- TODO(client): price -->—</span>
+        <span class="item-price">—</span>
       </div>
       <div class="menu-item">
         <div class="item-info"><h4>Iced Coffee</h4></div>
-        <span class="item-price"><!-- TODO(client): price -->—</span>
+        <span class="item-price">—</span>
       </div>
       <div class="menu-item">
         <div class="item-info"><h4>Hot Chocolate</h4><p>Alternative milks available</p></div>
-        <span class="item-price"><!-- TODO(client): price -->—</span>
+        <span class="item-price">—</span>
       </div>
     </div>
     <div class="menu-col">
       <div class="menu-subsection-label">Cold Drinks</div>
       <div class="menu-item">
         <div class="item-info"><h4>Tropicana Freshly Squeezed Orange Juice</h4></div>
-        <span class="item-price"><!-- TODO(client): price -->—</span>
+        <span class="item-price">—</span>
       </div>
       <div class="menu-item">
         <div class="item-info"><h4>Cans — Coke, Diet Coke, 7UP, Club Orange</h4></div>
-        <span class="item-price"><!-- TODO(client): price -->—</span>
+        <span class="item-price">—</span>
       </div>
       <div class="menu-item">
         <div class="item-info"><h4>Apple Juice / Still or Sparkling Water</h4></div>
-        <span class="item-price"><!-- TODO(client): price -->—</span>
+        <span class="item-price">—</span>
       </div>
       <div class="menu-item">
         <div class="item-info"><h4>Milk / Kid's Juice</h4></div>
-        <span class="item-price"><!-- TODO(client): price -->—</span>
+        <span class="item-price">—</span>
       </div>
       <div class="menu-item">
         <div class="item-info"><h4>Irish Coffee</h4></div>
-        <span class="item-price"><!-- TODO(client): price -->—</span>
+        <span class="item-price">—</span>
       </div>
       <div class="menu-item">
         <div class="item-info"><h4>¼ Bottle of Wine</h4></div>
-        <span class="item-price"><!-- TODO(client): price -->—</span>
+        <span class="item-price">—</span>
       </div>
       <div class="menu-subsection-label" style="margin-top:1.5rem;">Good to Know</div>
       <div class="menu-item" style="border:none; padding-top:0;">
@@ -1571,7 +1521,7 @@
   </div>
 
   <!-- DAILY SPECIALS -->
-  <div class="menu-panel" id="tab-specials" role="tabpanel" aria-labelledby="tabbtn-specials">
+  <div class="menu-panel" id="tab-specials">
     <div class="menu-col">
       <div class="menu-item" style="border:none; padding-top:0; padding-bottom:2rem;">
         <div class="item-info">
@@ -1615,7 +1565,7 @@
   </div>
 
   <!-- KIDS: Little Gourmet -->
-  <div class="menu-panel" id="tab-kids" role="tabpanel" aria-labelledby="tabbtn-kids">
+  <div class="menu-panel" id="tab-kids">
     <div class="menu-col">
       <div class="menu-subsection-label">Little Gourmet Menu</div>
       <div class="menu-item">
@@ -1695,34 +1645,25 @@
 <section class="gallery-section" id="gallery">
   <div class="gallery-grid">
     <div class="gallery-item" id="gal-main">
-      <picture>
-        <source srcset="gallery3.webp" type="image/webp">
-        <img src="gallery3.jpg" alt="Interior of The Blueberry Tearooms, Donegal Town" loading="lazy" width="900" height="1600" decoding="async">
-      </picture>
+      <img src="gallery3.jpg" alt="The Blueberry Tearooms" loading="lazy">
     </div>
     <div class="gallery-item">
-      <img src="gallery1.jpg" alt="A freshly prepared dish at The Blueberry Tearooms" loading="lazy" width="258" height="382" decoding="async">
+      <img src="gallery1.jpg" alt="The Blueberry Tearooms" loading="lazy">
     </div>
     <div class="gallery-item">
-      <img src="gallery2.jpg" alt="Homemade bakes and pastries at The Blueberry Tearooms" loading="lazy" width="774" height="480" decoding="async">
+      <img src="gallery2.jpg" alt="The Blueberry Tearooms" loading="lazy">
     </div>
     <div class="gallery-item">
-      <img src="gallery4.jpg" alt="Coffee and cake at The Blueberry Tearooms" loading="lazy" width="384" height="389" decoding="async" style="object-position: center 20%;">
+      <img src="gallery4.jpg" alt="The Blueberry Tearooms" loading="lazy" style="object-position: center 20%;">
     </div>
     <div class="gallery-item">
-      <img src="gallery5.jpg" alt="Lunch served at The Blueberry Tearooms" loading="lazy" width="384" height="389" decoding="async">
+      <img src="gallery5.jpg" alt="The Blueberry Tearooms" loading="lazy">
     </div>
     <div class="gallery-item">
-      <picture>
-        <source srcset="gallery6.webp" type="image/webp">
-        <img src="gallery6.jpg" alt="The bright, welcoming dining room at The Blueberry Tearooms" loading="lazy" width="1600" height="1200" decoding="async">
-      </picture>
+      <img src="gallery6.jpg" alt="The Blueberry Tearooms" loading="lazy">
     </div>
     <div class="gallery-item">
-      <picture>
-        <source srcset="gallery7.webp" type="image/webp">
-        <img src="gallery7.jpg" alt="Outdoor seating area at The Blueberry Tearooms, Donegal Town" loading="lazy" width="765" height="1020" decoding="async">
-      </picture>
+      <img src="gallery7.jpg" alt="The Blueberry Tearooms" loading="lazy">
     </div>
   </div>
   <div class="gallery-swipe-hint" id="galleryHint">
@@ -1747,12 +1688,12 @@
     <p class="cell-label">Find Us</p>
     <h3>Castle Street<br>Donegal Town</h3>
     <p>F94 AH75 · Steps from Donegal Castle<br>Just off The Diamond<br>Outdoor pavement seating</p>
-    <a href="https://maps.google.com/?q=The+Blueberry+Tea+Room,+Castle+Street,+Donegal+Town,+F94+AH75" target="_blank" rel="noopener noreferrer" style="display:inline-block; margin-top:1rem; font-size:0.72rem; letter-spacing:0.12em; text-transform:uppercase; color:#B8C8E8; text-decoration:none; border-bottom: 0.5px solid rgba(184,200,232,0.35); padding-bottom:2px;">Get Directions ↗</a>
+    <a href="https://maps.google.com/?q=The+Blueberry+Tea+Room,+Castle+Street,+Donegal+Town,+F94+AH75" target="_blank" style="display:inline-block; margin-top:1rem; font-size:0.72rem; letter-spacing:0.12em; text-transform:uppercase; color:#B8C8E8; text-decoration:none; border-bottom: 0.5px solid rgba(184,200,232,0.35); padding-bottom:2px;">Get Directions ↗</a>
   </div>
   <div class="info-cell">
     <p class="cell-label">Reservations & Enquiries</p>
     <h3>Get in Touch</h3>
-    <p>Phone: <a href="tel:+353749722933">074 972 2933</a><br>Walk-ins welcome, or call to book<br>Children's menu available</p>
+    <p>Phone: <a href="tel:+353749722933">074 972 2933</a><br>Walk-ins always welcome<br>Children's menu available</p>
   </div>
 </div>
 
@@ -1770,7 +1711,7 @@
       playsinline
       controls
       preload="metadata"
-    ><track kind="captions" src="brian-video.vtt" srclang="en" label="English"></video>
+    ></video>
   </div>
 </section>
 
@@ -1870,7 +1811,7 @@
       <p style="margin-top: 1.5rem; font-size: 0.78rem; color: var(--muted);">Monday – Saturday: 9:00am – 6:00pm · Closed Sundays</p>
     </div>
   </div>
-  <a href="https://maps.google.com/?q=The+Blueberry+Tea+Room,+Castle+Street,+Donegal+Town,+F94+AH75" target="_blank" rel="noopener noreferrer" class="map-placeholder" id="mapPlaceholder" aria-label="Open in Google Maps">
+  <a href="https://maps.google.com/?q=The+Blueberry+Tea+Room,+Castle+Street,+Donegal+Town,+F94+AH75" target="_blank" class="map-placeholder" id="mapPlaceholder" aria-label="Open in Google Maps">
     <div class="map-bg-inner" id="mapBgInner"></div>
     <div class="map-overlay"></div>
     <div class="map-label" style="z-index:2;">
@@ -1881,8 +1822,6 @@
   </a>
 </section>
 
-</main>
-
 <!-- FOOTER -->
 <footer>
   <div class="footer-top">
@@ -1891,7 +1830,7 @@
       <p>Family owned and run since 1993, serving homemade food with warmth and care in the heart of Donegal Town.</p>
     </div>
     <div class="footer-col">
-      <h2 class="footer-heading">Menu</h2>
+      <h5>Menu</h5>
       <ul>
         <li><a href="#menu">Breakfast</a></li>
         <li><a href="#menu">Lunch</a></li>
@@ -1900,7 +1839,7 @@
       </ul>
     </div>
     <div class="footer-col">
-      <h2 class="footer-heading">Visit</h2>
+      <h5>Visit</h5>
       <ul>
         <li><a href="#visit">Find Us</a></li>
         <li><a href="#about">Our Story</a></li>
@@ -1908,23 +1847,23 @@
       </ul>
     </div>
     <div class="footer-col">
-      <h2 class="footer-heading">Contact</h2>
+      <h5>Contact</h5>
       <ul>
         <li><a href="tel:+353749722933">074 972 2933</a></li>
-        <li><a href="https://www.instagram.com/theblueberrytearooms/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
-        <li><a href="https://www.tripadvisor.ie/Restaurant_Review-g186602-d1381374-Reviews-The_Blueberry_Tea_Room-Donegal_Town_County_Donegal.html" target="_blank" rel="noopener noreferrer">TripAdvisor</a></li>
+        <li><a href="https://www.instagram.com/theblueberrytearooms/" target="_blank">Instagram</a></li>
+        <li><a href="https://www.tripadvisor.ie/Restaurant_Review-g186602-d1381374-Reviews-The_Blueberry_Tea_Room-Donegal_Town_County_Donegal.html" target="_blank">TripAdvisor</a></li>
       </ul>
     </div>
   </div>
   <div class="footer-bottom">
-    <p>© 2026 The Blueberry Tearooms. Castle Street, Donegal Town, Co. Donegal · F94 AH75</p>
+    <p>© 2025 The Blueberry Tearooms. Castle Street, Donegal Town, Co. Donegal · F94 AH75</p>
     <div class="footer-social">
-      <a href="https://www.instagram.com/theblueberrytearooms/" target="_blank" rel="noopener noreferrer">Instagram</a>
-      <a href="https://www.tripadvisor.ie/Restaurant_Review-g186602-d1381374-Reviews-The_Blueberry_Tea_Room-Donegal_Town_County_Donegal.html" target="_blank" rel="noopener noreferrer">TripAdvisor</a>
+      <a href="https://www.instagram.com/theblueberrytearooms/" target="_blank">Instagram</a>
+      <a href="https://www.tripadvisor.ie/Restaurant_Review-g186602-d1381374-Reviews-The_Blueberry_Tea_Room-Donegal_Town_County_Donegal.html" target="_blank">TripAdvisor</a>
     </div>
   </div>
   <div class="footer-credit">
-    Built by <a href="https://www.sitesbycharlie.ie" target="_blank" rel="noopener noreferrer">SitesByCharlie</a>
+    Built by <a href="https://www.sitesbycharlie.ie" target="_blank">SitesByCharlie</a>
   </div>
 </footer>
 
@@ -1983,13 +1922,9 @@
   const heroScrollCue = document.getElementById('heroScrollCue');
   function switchTab(id, btn) {
     document.querySelectorAll('.menu-panel').forEach(p => p.classList.remove('active'));
-    document.querySelectorAll('.menu-tab').forEach(b => {
-      b.classList.remove('active');
-      b.setAttribute('aria-selected', 'false');
-    });
+    document.querySelectorAll('.menu-tab').forEach(b => b.classList.remove('active'));
     document.getElementById('tab-' + id).classList.add('active');
     btn.classList.add('active');
-    btn.setAttribute('aria-selected', 'true');
   }
 
   // Accordion (mobile) — clone content from tab panels into accordion bodies
@@ -2008,15 +1943,11 @@
     const isOpen = body.classList.contains('open');
     // Close all
     document.querySelectorAll('.accordion-body').forEach(b => b.classList.remove('open'));
-    document.querySelectorAll('.accordion-trigger').forEach(b => {
-      b.classList.remove('active');
-      b.setAttribute('aria-expanded', 'false');
-    });
+    document.querySelectorAll('.accordion-trigger').forEach(b => b.classList.remove('active'));
     // Open clicked if it was closed
     if (!isOpen) {
       body.classList.add('open');
       btn.classList.add('active');
-      btn.setAttribute('aria-expanded', 'true');
     }
   }
 
@@ -2058,18 +1989,9 @@
   const hamburger = document.getElementById('hamburger');
   const mobileMenu = document.getElementById('mobileMenu');
   const mobileClose = document.getElementById('mobileClose');
-  hamburger.addEventListener('click', () => {
-    mobileMenu.classList.add('open');
-    hamburger.setAttribute('aria-expanded', 'true');
-  });
-  mobileClose.addEventListener('click', () => {
-    mobileMenu.classList.remove('open');
-    hamburger.setAttribute('aria-expanded', 'false');
-  });
-  function closeMobile() {
-    mobileMenu.classList.remove('open');
-    hamburger.setAttribute('aria-expanded', 'false');
-  }
+  hamburger.addEventListener('click', () => mobileMenu.classList.add('open'));
+  mobileClose.addEventListener('click', () => mobileMenu.classList.remove('open'));
+  function closeMobile() { mobileMenu.classList.remove('open'); }
 
   // CAROUSEL
   (function() {

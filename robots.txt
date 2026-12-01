@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://theblueberrytearooms.ie/sitemap.xml
