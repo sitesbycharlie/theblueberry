@@ -14,7 +14,7 @@
 <title>The Blueberry Tearoom</title>
 
 <!-- SEO Meta -->
-<meta name="description" content="The Blueberry Tearooms & Restaurant — family owned since 1993. Serving homemade breakfast, lunch, fresh scones and desserts on Castle Street, Donegal Town. Mon–Sat 9am–6pm.">
+<meta name="description" content="The Blueberry Tearooms & Restaurant, family owned since 1993. Serving homemade breakfast, lunch, fresh scones and desserts on Castle Street, Donegal Town. Mon-Sat 9am-6pm.">
 <meta name="keywords" content="Blueberry Tearoom, Blueberry Tearooms, restaurant Donegal, café Donegal Town, breakfast Donegal, lunch Donegal, homemade food Donegal, Castle Street Donegal, tearoom Ireland, best café Donegal">
 <meta name="author" content="The Blueberry Tearooms">
 <meta name="robots" content="index, follow">
@@ -22,8 +22,8 @@
 
 <!-- Open Graph (WhatsApp, Facebook, iMessage previews) -->
 <meta property="og:type" content="restaurant">
-<meta property="og:title" content="The Blueberry Tearoom — Donegal Town">
-<meta property="og:description" content="Family owned since 1993. Homemade breakfast, lunch, fresh scones & desserts on Castle Street, Donegal Town. Mon–Sat 9am–6pm.">
+<meta property="og:title" content="The Blueberry Tearoom, Donegal Town">
+<meta property="og:description" content="Family owned since 1993. Homemade breakfast, lunch, fresh scones & desserts on Castle Street, Donegal Town. Mon-Sat 9am-6pm.">
 <meta property="og:image" content="https://theblueberrytearooms.ie/hero.jpg">
 <meta property="og:url" content="https://theblueberrytearooms.ie/">
 <meta property="og:site_name" content="The Blueberry Tearooms">
@@ -31,7 +31,7 @@
 
 <!-- Twitter Card -->
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="The Blueberry Tearoom — Donegal Town">
+<meta name="twitter:title" content="The Blueberry Tearoom, Donegal Town">
 <meta name="twitter:description" content="Family owned since 1993. Homemade food, fresh scones & desserts. Castle Street, Donegal Town.">
 <meta name="twitter:image" content="https://theblueberrytearooms.ie/hero.jpg">
 
@@ -293,10 +293,10 @@
   /* INTRO */
   .intro {
     display: grid; grid-template-columns: 1fr 1fr; gap: 0;
-    min-height: 70vh;
+    min-height: 50vh;
   }
   .intro-text {
-    background: var(--blueberry-pale); padding: 7rem 5rem;
+    background: var(--blueberry-pale); padding: 3rem 4rem;
     display: flex; flex-direction: column; justify-content: center;
   }
   .intro-text .section-label {
@@ -348,11 +348,12 @@
   @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 
   /* MENU SECTION */
-  .menu-section { padding: 7rem 4rem; background: var(--cream); }
+  .menu-section { padding: 3rem 4rem; background: var(--cream); }
+  .menu-section > * { max-width: 760px; margin-left: auto; margin-right: auto; }
   .section-header {
     display: flex; align-items: flex-end; justify-content: space-between;
-    margin-bottom: 4rem;
-    border-bottom: 0.5px solid rgba(59,79,122,0.15); padding-bottom: 2rem;
+    margin-bottom: 2rem;
+    border-bottom: 0.5px solid rgba(59,79,122,0.15); padding-bottom: 1.2rem;
   }
   .section-header .left .label {
     font-size: 0.65rem; letter-spacing: 0.3em; text-transform: uppercase;
@@ -380,7 +381,7 @@
   .menu-tab:hover { color: var(--blueberry-deep); }
 
   .menu-panel { display: none; }
-  .menu-panel.active { display: none; }
+  .menu-panel.active { display: grid; grid-template-columns: 1fr 1fr; gap: 0 2rem; }
 
   .menu-col { padding: 0 2rem 0 0; }
   .menu-col:last-child { padding: 0 0 0 2rem; border-left: 0.5px solid rgba(59,79,122,0.1); }
@@ -466,7 +467,7 @@
     background: var(--blueberry-deep);
   }
   .info-cell {
-    padding: 4rem 3.5rem;
+    padding: 2.5rem 3rem;
     border-right: 0.5px solid rgba(255,255,255,0.08);
   }
   .info-cell:last-child { border-right: none; }
@@ -488,9 +489,43 @@
     padding-bottom: 1px;
   }
 
+  /* LOADING SCREEN */
+  #page-loader {
+    position: fixed; inset: 0; z-index: 9999;
+    background: var(--blueberry-deep);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 1.8rem;
+    transition: opacity 0.6s ease, visibility 0.6s ease;
+  }
+  #page-loader.loaded { opacity: 0; visibility: hidden; pointer-events: none; }
+  .loader-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem; font-weight: 300; font-style: italic;
+    color: rgba(255,255,255,0.9); letter-spacing: 0.08em;
+  }
+  .loader-logo em { color: #B8C8E8; }
+  .loader-bar {
+    width: 120px; height: 1px; background: rgba(255,255,255,0.12); position: relative; overflow: hidden;
+  }
+  .loader-bar::after {
+    content: ''; position: absolute; inset: 0;
+    background: rgba(255,255,255,0.65);
+    transform: translateX(-100%);
+    animation: loaderSlide 1.4s cubic-bezier(0.4,0,0.2,1) forwards;
+  }
+  @keyframes loaderSlide {
+    0% { transform: translateX(-100%); }
+    60% { transform: translateX(0); }
+    100% { transform: translateX(0); }
+  }
+  .loader-sub {
+    font-size: 0.6rem; letter-spacing: 0.35em; text-transform: uppercase;
+    color: rgba(255,255,255,0.3); font-family: 'Jost', sans-serif; font-weight: 400;
+  }
+
   /* TESTIMONIALS */
-  .testimonials { padding: 7rem 4rem; background: var(--cream-dark); }
-  .testimonials .section-header { margin-bottom: 3.5rem; }
+  .testimonials { padding: 3rem 4rem; background: var(--cream-dark); }
+  .testimonials .section-header { margin-bottom: 1.5rem; }
   .carousel-controls { display: none; }
   .carousel-outer { overflow: hidden; }
   .carousel-track {
@@ -499,7 +534,7 @@
   .carousel-slide { min-width: 100%; padding: 0 0.5rem; }
   .review-card.featured {
     background: var(--cream); border: 0.5px solid rgba(59,79,122,0.1);
-    padding: 4rem 5rem; max-width: 820px; margin: 0 auto; text-align: center;
+    padding: 2rem 3rem; max-width: 820px; margin: 0 auto; text-align: center;
   }
   .review-text {
     font-family: 'Cormorant Garamond', serif;
@@ -527,7 +562,7 @@
     display: grid; grid-template-columns: 1fr 1fr; min-height: 60vh;
   }
   .location-text {
-    background: var(--blueberry-pale); padding: 7rem 5rem;
+    background: var(--blueberry-pale); padding: 3rem 4rem;
     display: flex; flex-direction: column; justify-content: center;
   }
   .location-text .label {
@@ -750,7 +785,7 @@
   /* MEET BRIAN VIDEO SECTION */
   .brian-section {
     background: #111E38;
-    padding: 7rem 4rem;
+    padding: 3rem 4rem;
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 6rem;
@@ -856,12 +891,21 @@
     color: var(--blueberry); opacity: 0.7;
   }
   .accordion-trigger.active .accordion-chevron { transform: rotate(180deg); opacity: 1; }
+
+  /* Centred menu section header */
+  .menu-section-header {
+    text-align: center; max-width: 560px; margin: 0 auto 2rem;
+    padding-bottom: 1.2rem;
+    border-bottom: 0.5px solid rgba(59,79,122,0.15);
+  }
+  .menu-section-header h2 { margin-bottom: 0.6rem; }
+  .menu-section-header p { font-size: 0.78rem; color: var(--muted); line-height: 1.7; }
   .accordion-body {
     max-height: 0; overflow: hidden;
     transition: max-height 0.5s cubic-bezier(0.16,1,0.3,1);
   }
-  .accordion-body.open { max-height: 3000px; }
-  .accordion-body-inner { padding: 0.5rem 0 1.5rem; }
+  .accordion-body.open { max-height: 9999px; }
+  .accordion-body-inner { padding: 0.5rem 0 1.5rem; max-width: 760px; margin: 0 auto; }
   @media (max-width: 900px) {
     nav { padding: 1.2rem 1.5rem; }
     nav.scrolled { padding: 1rem 1.5rem; }
@@ -877,9 +921,8 @@
     .intro-text p { max-width: 100%; }
     .intro-text h2 { text-align: center; }
     .intro-text .since { text-align: center; }
-    .menu-section { padding: 4rem 1.5rem; }
-    .menu-section .section-header { text-align: center; align-items: center; }
-    .menu-section .section-header p { text-align: center !important; }
+    .menu-section { padding: 3rem 1.5rem; }
+    .menu-section > * { max-width: 100%; }
     .menu-tabs { overflow-x: auto; -webkit-overflow-scrolling: touch; white-space: nowrap; }
     .menu-tab { padding: 0.8rem 1.2rem; font-size: 0.68rem; }
     .menu-panel.active { grid-template-columns: 1fr; }
@@ -899,7 +942,7 @@
     .brian-text .brian-credit { order: 3; width: 100%; text-align: center; }
     .review-card.featured { padding: 2.5rem 1.8rem; }
     .location-section { grid-template-columns: 1fr; }
-    .location-text { padding: 4rem 1.5rem; text-align: center; }
+    .location-text { padding: 3rem 1.5rem; text-align: center; }
     .location-text h2 { text-align: center; }
     .location-text .label { text-align: center; display: block; }
     .location-text .address-block { text-align: center; }
@@ -963,9 +1006,18 @@
     .hero-sub { font-size: 1.2rem; }
     .review-card.featured { padding: 1.5rem 1rem; }
   }
+
+
 </style>
 </head>
 <body>
+<!-- LOADING SCREEN -->
+<div id="page-loader">
+  <div class="loader-logo">The <em>Blueberry</em> Tearooms</div>
+  <div class="loader-bar"></div>
+  <div class="loader-sub">Donegal Town · Est. 1993</div>
+</div>
+
 <a class="skip-link" href="#main">Skip to content</a>
 
 <!-- NAV -->
@@ -976,7 +1028,7 @@
     <li><a href="#menu">Menu</a></li>
     <li><a href="#gallery">Gallery</a></li>
     <li><a href="#visit">Visit Us</a></li>
-    <li><a href="tel:+353749722933" class="nav-reserve">Call to Book</a></li>
+    <li><a href="tel:+353749722933" class="nav-reserve">Call Us</a></li>
   </ul>
   <button class="hamburger" id="hamburger" aria-label="Menu">
     <span></span><span></span><span></span>
@@ -1005,7 +1057,7 @@
     <div class="hero-ctas">
       <a href="#menu" class="btn-primary">
         <span>View Our Menu</span>
-        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 7h12M7 1l6 6-6 6" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7 1v12M1 7l6 6 6-6" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </a>
       <a href="https://maps.google.com/?q=The+Blueberry+Tea+Room,+Castle+Street,+Donegal+Town,+F94+AH75" target="_blank" class="btn-outline">
         <span>Find Us</span>
@@ -1020,18 +1072,6 @@
   </div>
 </section>
 
-<!-- INTRO -->
-<section class="intro" id="about">
-  <div class="intro-text">
-    <p class="section-label">Our Story</p>
-    <h2>A family tearoom,<br><em>loved for over 30 years</em></h2>
-    <p>Tucked just off The Diamond, steps from Donegal Castle, The Blueberry Tearooms has been a cornerstone of the town since Brian and Ruperta Gallagher opened its doors in 1993.</p>
-    <p>Everything that leaves our kitchen is made right here — from our renowned soups and quiches to the sticky cakes, scones, and breads that draw queues down Bridge Street on sunny days.</p>
-    <p>We seat 60 inside and welcome you outside on the pavement tables when the Donegal weather obliges.</p>
-    <p class="since">Family owned & run · Castle Street, Donegal Town · F94 AH75 · Est. 1993</p>
-  </div>
-  <div class="intro-img" id="introImg"><div class="intro-img-inner" id="introImgInner"></div></div>
-</section>
 
 <!-- MARQUEE -->
 <div class="marquee-strip">
@@ -1055,601 +1095,91 @@
 
 <!-- MENU -->
 <section class="menu-section" id="menu">
-  <div class="section-header">
-    <div class="left">
-      <h2>Our <em>Menu</em></h2>
-    </div>
-    <p style="font-size:0.78rem; color: var(--muted); max-width: 340px; line-height:1.7; text-align:right;">
-      All dishes are made fresh each morning using local Donegal ingredients. Dietary needs accommodated — just ask.
-    </p>
+  <div class="menu-section-header">
+    <h2>Our <em>Menu</em></h2>
+    <p>All dishes are made fresh each morning using local Donegal ingredients. Dietary needs accommodated, just ask.</p>
   </div>
 
-  <!-- DESKTOP TABS -->
+  <!-- Menu Tabs -->
   <div class="menu-tabs" id="menuTabs">
     <button class="menu-tab active" onclick="switchTab('breakfast', this)">Breakfast</button>
     <button class="menu-tab" onclick="switchTab('lunch', this)">Lunch</button>
-    <button class="menu-tab" onclick="switchTab('bakes', this)">Bakes & Tea</button>
-    <button class="menu-tab" onclick="switchTab('specials', this)">Daily Specials</button>
-    <button class="menu-tab" onclick="switchTab('kids', this)">Kids Menu</button>
+    <button class="menu-tab" onclick="switchTab('bakes', this)">Bakes &amp; Tea</button>
   </div>
 
-  <!-- MOBILE ACCORDION -->
-  <div class="menu-accordion" id="menuAccordion" style="display:none;">
-
-    <div class="accordion-item">
-      <button class="accordion-trigger" onclick="toggleAccordion('acc-breakfast', this)">
-        <span>Breakfast</span>
-        <svg class="accordion-chevron" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 6l5 5 5-5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </button>
-      <div class="accordion-body" id="acc-breakfast">
-        <div class="accordion-body-inner" id="acc-breakfast-content"></div>
-      </div>
-    </div>
-
-    <div class="accordion-item">
-      <button class="accordion-trigger" onclick="toggleAccordion('acc-lunch', this)">
-        <span>Lunch</span>
-        <svg class="accordion-chevron" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 6l5 5 5-5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </button>
-      <div class="accordion-body" id="acc-lunch">
-        <div class="accordion-body-inner" id="acc-lunch-content"></div>
-      </div>
-    </div>
-
-    <div class="accordion-item">
-      <button class="accordion-trigger" onclick="toggleAccordion('acc-bakes', this)">
-        <span>Bakes & Tea</span>
-        <svg class="accordion-chevron" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 6l5 5 5-5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </button>
-      <div class="accordion-body" id="acc-bakes">
-        <div class="accordion-body-inner" id="acc-bakes-content"></div>
-      </div>
-    </div>
-
-    <div class="accordion-item">
-      <button class="accordion-trigger" onclick="toggleAccordion('acc-specials', this)">
-        <span>Daily Specials</span>
-        <svg class="accordion-chevron" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 6l5 5 5-5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </button>
-      <div class="accordion-body" id="acc-specials">
-        <div class="accordion-body-inner" id="acc-specials-content"></div>
-      </div>
-    </div>
-
-    <div class="accordion-item">
-      <button class="accordion-trigger" onclick="toggleAccordion('acc-kids', this)">
-        <span>Kids Menu</span>
-        <svg class="accordion-chevron" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 6l5 5 5-5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </button>
-      <div class="accordion-body" id="acc-kids">
-        <div class="accordion-body-inner" id="acc-kids-content"></div>
-      </div>
-    </div>
-
-  </div>
-
+  <!-- BREAKFAST -->
   <div class="menu-panel active" id="tab-breakfast">
+    <!-- Col 1 -->
     <div class="menu-col">
-      <div class="menu-subsection-label">Light Bites</div>
-      <div class="menu-item">
-        <div class="item-info">
-          <h4>Home-made Toasted Granola</h4>
-          <p>Roasted oats, seeds and dried fruit with Irish honey, yogurt and fresh fruit</p>
-        </div>
-        <span class="item-price">€7.95</span>
-      </div>
-      <div class="menu-item">
-        <div class="item-info">
-          <h4>Porridge</h4>
-          <p>Served with Irish honey, cream and fresh fruit <span class="menu-tag">AGF</span></p>
-        </div>
-        <span class="item-price">€7.95</span>
-      </div>
-      <div class="menu-item">
-        <div class="item-info">
-          <h4>Butter Scones</h4>
-          <p>Just out of the oven, with Ruperta's home-made jam (add cream for 30c extra)</p>
-        </div>
-        <span class="item-price">€3.20</span>
-      </div>
-      <div class="menu-item">
-        <div class="item-info">
-          <h4>Franck's Sourdough Toast</h4>
-          <p>With homemade jam or honey</p>
-        </div>
-        <span class="item-price">€2.50</span>
-      </div>
-      <div class="menu-subsection-label" style="margin-top:1.5rem;">Cooked Breakfasts</div>
-      <div class="menu-item">
-        <div class="item-info">
-          <h4>Donegal Fry</h4>
-          <p>Sausage, bacon, free range egg, Clonakilty black & white pudding, tomato, beans, mushrooms, fried potatoes and toast</p>
-        </div>
-        <span class="item-price">€11.95</span>
-      </div>
-      <div class="menu-item">
-        <div class="item-info">
-          <h4>Mini Fry</h4>
-          <p>Sausage, bacon, free range egg, fried potatoes and toast</p>
-        </div>
-        <span class="item-price">€10.95</span>
-      </div>
-      <div class="menu-item">
-        <div class="item-info">
-          <h4>Vegetarian Breakfast <span class="menu-tag">V</span> <span class="menu-tag">AGF</span></h4>
-          <p>Two vegetarian sausages, free range egg, beans, mushrooms and tomato with toast</p>
-        </div>
-        <span class="item-price">€11.95</span>
-      </div>
+    <div class="menu-item"><div class="item-info"><h4>Donegal Fry</h4><p>Sausage, bacon, free range egg, Clonakilty black &amp; white pudding, tomato, beans, mushrooms, fried potatoes and toast.</p></div><span class="item-price">€11.95</span></div>
+    <div class="menu-item"><div class="item-info"><h4>Mini Fry</h4><p>Sausage, bacon, free range egg, fried potatoes and toast.</p></div><span class="item-price">€10.95</span></div>
+    <div class="menu-item"><div class="item-info"><h4>Vegetarian Breakfast <em class="menu-tag">V</em></h4><p>Two vegetarian sausages, free range egg, beans, mushrooms and tomato with toast.</p></div><span class="item-price">€11.95</span></div>
+    <div class="menu-item"><div class="item-info"><h4>Pancakes</h4><p>With maple syrup and fresh fruit. Add bacon for €11.95.</p></div><span class="item-price">€9.95</span></div>
+    <div class="menu-item"><div class="item-info"><h4>Crushed Avocado <em class="menu-tag">V</em></h4><p>With sea salt, chilli flakes, fried eggs and fried potato, salad leaves on sourdough toast.</p></div><span class="item-price">€11.95</span></div>
+    <div class="menu-item"><div class="item-info"><h4>French Toast with Berries</h4><p>Classic French toast with fresh seasonal berries.</p></div><span class="item-price">€9.95</span></div>
+    <div class="menu-item"><div class="item-info"><h4>Stuffed French Toast</h4><p>With Nutella, berries and streaky bacon.</p></div><span class="item-price">€11.95</span></div>
     </div>
+    <!-- Col 2 -->
     <div class="menu-col">
-      <div class="menu-subsection-label">&nbsp;</div>
-      <div class="menu-item">
-        <div class="item-info">
-          <h4>Pancakes</h4>
-          <p>With maple syrup and fresh fruit — add bacon for €11.95</p>
-        </div>
-        <span class="item-price">€9.95</span>
-      </div>
-      <div class="menu-item">
-        <div class="item-info">
-          <h4>Crushed Avocado <span class="menu-tag">V</span></h4>
-          <p>With sea salt, chilli flakes, fried eggs and fried potato, salad leaves on sourdough toast</p>
-        </div>
-        <span class="item-price">€11.95</span>
-      </div>
-      <div class="menu-item">
-        <div class="item-info">
-          <h4>French Toast with Berries</h4>
-          <p>Light, golden and served with fresh seasonal berries</p>
-        </div>
-        <span class="item-price">€9.95</span>
-      </div>
-      <div class="menu-item">
-        <div class="item-info">
-          <h4>Stuffed French Toast</h4>
-          <p>With Nutella, berries and streaky bacon</p>
-        </div>
-        <span class="item-price">€11.95</span>
-      </div>
-      <div class="menu-item">
-        <div class="item-info">
-          <h4>Vegetarian French Toast <span class="menu-tag">V</span></h4>
-          <p>With mushrooms, spinach, parmesan and fried potatoes</p>
-        </div>
-        <span class="item-price">€11.95</span>
-      </div>
-      <div class="menu-item">
-        <div class="item-info">
-          <h4>Special Scramble</h4>
-          <p>Free range eggs scrambled with Irish smoked salmon, cream cheese and chives, served with homemade brown bread and toast</p>
-        </div>
-        <span class="item-price">€11.95</span>
-      </div>
-      <div class="menu-item">
-        <div class="item-info">
-          <h4>3 Eggs Any Style</h4>
-          <p>Poached, boiled, fried or scrambled with homemade brown bread & toast</p>
-        </div>
-        <span class="item-price">€8.95</span>
-      </div>
-      <div class="menu-item">
-        <div class="item-info">
-          <h4>Breakfast Bap</h4>
-          <p>Free range egg, bacon and sausage, served with fried potatoes</p>
-        </div>
-        <span class="item-price">€10.95</span>
-      </div>
-      <p class="menu-note">All our meat & fish are purchased from local suppliers. All our meat is 100% Irish and traceable. Gluten-free options available — ask your server.</p>
+    <div class="menu-item"><div class="item-info"><h4>Vegetarian French Toast <em class="menu-tag">V</em></h4><p>With mushrooms, spinach, parmesan and fried potatoes.</p></div><span class="item-price">€11.95</span></div>
+    <div class="menu-item"><div class="item-info"><h4>Special Scramble</h4><p>Free range eggs scrambled with Irish smoked salmon, cream cheese and chives, served with homemade brown bread and toast.</p></div><span class="item-price">€11.95</span></div>
+    <div class="menu-item"><div class="item-info"><h4>3 Eggs Any Style</h4><p>Poached, boiled, fried or scrambled with homemade brown bread and toast.</p></div><span class="item-price">€8.95</span></div>
+    <div class="menu-item"><div class="item-info"><h4>Breakfast Bap</h4><p>Free range egg, bacon and sausage, served with fried potatoes.</p></div><span class="item-price">€10.95</span></div>
+    <div class="menu-item"><div class="item-info"><h4>Home-made Toasted Granola <em class="menu-tag">V</em></h4><p>Roasted oats, seeds and dried fruit with Irish honey, yogurt and fresh fruit.</p></div><span class="item-price">€7.95</span></div>
+    <div class="menu-item"><div class="item-info"><h4>Porridge <em class="menu-tag">V</em></h4><p>Served with Irish honey, cream and fresh fruit.</p></div><span class="item-price">€7.95</span></div>
+    <div class="menu-item"><div class="item-info"><h4>Butter Scones <em class="menu-tag">V</em></h4><p>Just out of the oven with Ruperta's home-made jam. Add cream for 30c extra.</p></div><span class="item-price">€3.20</span></div>
+    <div class="menu-item"><div class="item-info"><h4>Franck's Sourdough Toast <em class="menu-tag">V</em></h4><p>With homemade jam or honey.</p></div><span class="item-price">€2.50</span></div>
     </div>
   </div>
 
-  <!-- LUNCH — full menu from images 2 & 3 -->
+  <!-- LUNCH -->
   <div class="menu-panel" id="tab-lunch">
     <div class="menu-col">
-      <div class="menu-subsection-label">Homemade Soups</div>
-      <div class="menu-item">
-        <div class="item-info">
-          <h4>Vegetable Soup or Soup of the Day</h4>
-          <p>Served with homemade bread or crusty roll — see blackboard for today's soup</p>
-        </div>
-        <span class="item-price">see board</span>
-      </div>
-      <div class="menu-item">
-        <div class="item-info">
-          <h4>House Special Soup & Sandwich</h4>
-          <p>A bowl of our soup and half a club sandwich, served with salad or fries</p>
-        </div>
-        <span class="item-price">€14.95</span>
-      </div>
-      <div class="menu-item">
-        <div class="item-info">
-          <h4>House Special Soup & Salad</h4>
-          <p>A bowl of our soup with assorted salad or mixed leaves, balsamic dressing and homemade bread or a crusty roll</p>
-        </div>
-        <span class="item-price">€13.95</span>
-      </div>
-      <div class="menu-subsection-label" style="margin-top:1.5rem;">Specialities & Salads</div>
-      <div class="menu-item">
-        <div class="item-info">
-          <h4>Mediterranean Flatbread <span class="menu-tag">V</span> <span class="menu-tag">AGF</span></h4>
-          <p>With roast peppers, mozzarella, pesto, rocket and tomato — served with tossed greens, fries or ½ & ½. Add chicken €15.95</p>
-        </div>
-        <span class="item-price">€14.95</span>
-      </div>
-      <div class="menu-item">
-        <div class="item-info">
-          <h4>Vegetable Dhal Curry <span class="menu-tag">V GF</span></h4>
-          <p>With basmati rice (Vegan)</p>
-        </div>
-        <span class="item-price">€15.95</span>
-      </div>
-      <div class="menu-item">
-        <div class="item-info">
-          <h4>Open Turkey, Ham, Stuffing, Cranberry & Mayo Sandwich <span class="menu-tag">AGF</span></h4>
-          <p>Served with tossed greens, fries or ½ & ½</p>
-        </div>
-        <span class="item-price">€15.95</span>
-      </div>
-      <div class="menu-item">
-        <div class="item-info">
-          <h4>Ploughman's <span class="menu-tag">AGF</span></h4>
-          <p>Irish cheddar, Donegal ham, apple, pickles, homemade tomato and apple chutney, wheaten bread and crusty roll</p>
-        </div>
-        <span class="item-price">€15.95</span>
-      </div>
-      <div class="menu-item">
-        <div class="item-info">
-          <h4>Grilled Irish Goat's Cheese Salad on Toasted Ciabatta <span class="menu-tag">V AGF</span></h4>
-          <p>Fivemiletown goat's cheese, with homemade tapenade and red onion jam, with mixed leaves</p>
-        </div>
-        <span class="item-price">€15.95</span>
-      </div>
-      <div class="menu-item">
-        <div class="item-info">
-          <h4>Open Prawn & Smoked Salmon Salad <span class="menu-tag">AGF</span></h4>
-          <p>Lemon chive mayo on homemade brown bread with beetroot, walnut, apple and salad</p>
-        </div>
-        <span class="item-price">€15.95</span>
-      </div>
-      <div class="menu-item">
-        <div class="item-info">
-          <h4>Traditional Breast of Chicken & Ham Salad <span class="menu-tag">AGF</span></h4>
-          <p>Served with homemade bread</p>
-        </div>
-        <span class="item-price">€15.95</span>
-      </div>
-      <div class="menu-subsection-label" style="margin-top:1.5rem;">Pastas <span class="menu-tag">AGF</span></div>
-      <div class="menu-item">
-        <div class="item-info">
-          <h4>Penne with Chicken, Bacon, Broccoli, Sundried Tomatoes & Olives</h4>
-          <p>In a light garlic tomato cream sauce — served with fresh parmesan and garlic bread</p>
-        </div>
-        <span class="item-price">see board</span>
-      </div>
+    <div class="menu-subsection-label">Soups &amp; Salads</div>
+    <div class="menu-item"><div class="item-info"><h4>Soup of the Day</h4><p>Homemade soup served with homemade bread or crusty roll. Chowder €2 extra when available.</p></div><span class="item-price">see board</span></div>
+    <div class="menu-item"><div class="item-info"><h4>House Special Soup &amp; Sandwich</h4><p>A bowl of our soup and half a club sandwich, served with salad or fries. Ask your server.</p></div><span class="item-price">€14.95</span></div>
+    <div class="menu-item"><div class="item-info"><h4>House Special Soup &amp; Salad</h4><p>A bowl of our soup with assorted salad or mixed leaves, balsamic dressing and homemade bread or crusty roll.</p></div><span class="item-price">€13.95</span></div>
+    <div class="menu-item"><div class="item-info"><h4>Mediterranean Flatbread <em class="menu-tag">V</em></h4><p>Roast peppers, mozzarella, pesto, rocket and tomato, served with tossed greens, fries or half and half. Add chicken €15.95.</p></div><span class="item-price">€14.95</span></div>
+    <div class="menu-item"><div class="item-info"><h4>Vegetable Dhal Curry <em class="menu-tag">VE</em></h4><p>With basmati rice. Vegan.</p></div><span class="item-price">€15.95</span></div>
+    <div class="menu-item"><div class="item-info"><h4>Open Turkey, Ham &amp; Cranberry Sandwich</h4><p>Turkey, ham, stuffing, cranberry and mayo, served with tossed greens, fries or half and half.</p></div><span class="item-price">€15.95</span></div>
+    <div class="menu-item"><div class="item-info"><h4>Ploughman's</h4><p>Irish cheddar, Donegal ham, apple, pickles, homemade tomato and apple chutney, wheaten bread and crusty roll.</p></div><span class="item-price">€15.95</span></div>
+    <div class="menu-item"><div class="item-info"><h4>Grilled Goat's Cheese Salad <em class="menu-tag">V</em></h4><p>Fivemiletown goat's cheese on toasted ciabatta with homemade tapenade and red onion jam, with mixed leaves.</p></div><span class="item-price">€15.95</span></div>
+    <div class="menu-item"><div class="item-info"><h4>Open Prawn &amp; Smoked Salmon Salad</h4><p>Lemon chive mayo on homemade brown bread with beetroot, walnut, apple and salad.</p></div><span class="item-price">€15.95</span></div>
+    <div class="menu-item"><div class="item-info"><h4>Breast of Chicken &amp; Ham Salad</h4><p>Traditional chicken and ham salad served with homemade bread.</p></div><span class="item-price">€15.95</span></div>
     </div>
     <div class="menu-col">
-      <div class="menu-subsection-label">Club Sandwiches</div>
-      <p style="font-size:0.75rem; color:var(--muted); margin-bottom:0.8rem; line-height:1.6;">A toasted triple decker on brown or white bread — served with salad or fries or ½ & ½</p>
-      <div class="menu-item">
-        <div class="item-info">
-          <h4>Turkey Club <span class="menu-tag">AGF</span></h4>
-          <p>Double decker of turkey, bacon, iceberg lettuce, tomato and mayonnaise</p>
-        </div>
-        <span class="item-price">€14.95</span>
-      </div>
-      <div class="menu-item">
-        <div class="item-info">
-          <h4>BLT <span class="menu-tag">AGF</span></h4>
-          <p>Double decker of bacon, iceberg lettuce, tomato and mayonnaise</p>
-        </div>
-        <span class="item-price">€14.95</span>
-      </div>
-      <div class="menu-item">
-        <div class="item-info">
-          <h4>Salad Club <span class="menu-tag">V AGF</span></h4>
-          <p>Double decker of tomato, iceberg lettuce, red onion, egg and cucumber</p>
-        </div>
-        <span class="item-price">€14.95</span>
-      </div>
-      <div class="menu-item">
-        <div class="item-info">
-          <h4>Tuna & Cheese Club Deluxe <span class="menu-tag">AGF</span></h4>
-          <p>Double decker of tuna, cheddar cheese, iceberg lettuce, red onion and tomato</p>
-        </div>
-        <span class="item-price">€14.95</span>
-      </div>
-      <div class="menu-item">
-        <div class="item-info">
-          <h4>Half Club Sandwich <span class="menu-tag">AGF</span></h4>
-          <p>Ask your server for today's options</p>
-        </div>
-        <span class="item-price">€7.95</span>
-      </div>
-      <div class="menu-subsection-label" style="margin-top:1.5rem;">Hot Wraps & Panini</div>
-      <p style="font-size:0.75rem; color:var(--muted); margin-bottom:0.8rem; line-height:1.6;">Served with salad or fries or ½ & ½</p>
-      <div class="menu-item">
-        <div class="item-info">
-          <h4>BBQ Chicken, Bacon & Smoked Irish Cheddar Melt <span class="menu-tag">AGF</span></h4>
-        </div>
-        <span class="item-price">€14.95</span>
-      </div>
-      <div class="menu-item">
-        <div class="item-info">
-          <h4>Cajun Spiced Chicken <span class="menu-tag">AGF</span></h4>
-          <p>With roast pepper mayonnaise</p>
-        </div>
-        <span class="item-price">€14.95</span>
-      </div>
-      <div class="menu-item">
-        <div class="item-info">
-          <h4>Sweet Chilli & Chicken <span class="menu-tag">AGF</span></h4>
-          <p>With iceberg lettuce and mayonnaise</p>
-        </div>
-        <span class="item-price">€14.95</span>
-      </div>
-      <div class="menu-item">
-        <div class="item-info">
-          <h4>Chicken Goujons</h4>
-          <p>With jalapeño mayonnaise, iceberg lettuce and coleslaw</p>
-        </div>
-        <span class="item-price">€14.95</span>
-      </div>
-      <div class="menu-subsection-label" style="margin-top:1.5rem;">Quiches</div>
-      <div class="menu-item">
-        <div class="item-info">
-          <h4>Quiche of the Day</h4>
-          <p>Baked freshly every day — served with salad or fries or ½ & ½. See our blackboards.</p>
-        </div>
-        <span class="item-price">see board</span>
-      </div>
-      <div class="menu-subsection-label" style="margin-top:1.5rem;">Desserts</div>
-      <div class="menu-item">
-        <div class="item-info">
-          <h4>Apple Pie</h4>
-          <p>All our desserts are made in The Blueberry Restaurant</p>
-        </div>
-        <span class="item-price">see board</span>
-      </div>
-      <div class="menu-item">
-        <div class="item-info">
-          <h4>Blueberry Pie</h4>
-        </div>
-        <span class="item-price">see board</span>
-      </div>
-      <div class="menu-item">
-        <div class="item-info">
-          <h4>Chocolate Steam Pudding</h4>
-        </div>
-        <span class="item-price">see board</span>
-      </div>
-      <div class="menu-item">
-        <div class="item-info">
-          <h4>Fresh Scones with Our Own Jam & Cream</h4>
-        </div>
-        <span class="item-price">see board</span>
-      </div>
-      <p class="menu-note">Daily specials on our blackboards. All baking done daily on the premises. Our meat & fish are from local suppliers. All meat is 100% Irish and traceable.</p>
+    <div class="menu-subsection-label">Clubs &amp; Sandwiches</div>
+    <div class="menu-item"><div class="item-info"><h4>Turkey Club</h4><p>Toasted triple-decker with turkey, bacon, iceberg lettuce, tomato and mayo. Served with salad or fries.</p></div><span class="item-price">€14.95</span></div>
+    <div class="menu-item"><div class="item-info"><h4>BLT Club</h4><p>Toasted triple-decker with bacon, iceberg lettuce, tomato and mayo. Served with salad or fries.</p></div><span class="item-price">€14.95</span></div>
+    <div class="menu-item"><div class="item-info"><h4>Salad Club <em class="menu-tag">V</em></h4><p>Toasted triple-decker with tomato, iceberg lettuce, red onion, egg and cucumber. Served with salad or fries.</p></div><span class="item-price">€14.95</span></div>
+    <div class="menu-item"><div class="item-info"><h4>Tuna &amp; Cheese Club Deluxe</h4><p>Toasted triple-decker with tuna, cheddar cheese, iceberg lettuce, red onion and tomato. Served with salad or fries.</p></div><span class="item-price">€14.95</span></div>
+    <div class="menu-item"><div class="item-info"><h4>Half Club Sandwich</h4><p>Ask your server for today's options. Served with salad or fries.</p></div><span class="item-price">€7.95</span></div>
+    <div class="menu-subsection-label" style="margin-top:1.5rem;">Wraps &amp; Hot Paninis</div>
+    <div class="menu-item"><div class="item-info"><h4>BBQ Chicken, Bacon &amp; Cheddar Melt</h4><p>Hot wrap or panini with smoked Irish cheddar. Served with salad or fries.</p></div><span class="item-price">€14.95</span></div>
+    <div class="menu-item"><div class="item-info"><h4>Cajun Spiced Chicken</h4><p>Hot wrap or panini with roast pepper mayonnaise. Served with salad or fries.</p></div><span class="item-price">€14.95</span></div>
+    <div class="menu-item"><div class="item-info"><h4>Sweet Chilli &amp; Chicken</h4><p>Hot wrap or panini with iceberg lettuce and mayo. Served with salad or fries.</p></div><span class="item-price">€14.95</span></div>
+    <div class="menu-item"><div class="item-info"><h4>Chicken Goujons</h4><p>Hot wrap or panini with jalapeno mayo, iceberg lettuce and coleslaw. Served with salad or fries.</p></div><span class="item-price">€14.95</span></div>
+    <div class="menu-subsection-label" style="margin-top:1.5rem;">From the Kitchen</div>
+    <div class="menu-item"><div class="item-info"><h4>Penne with Chicken &amp; Bacon</h4><p>With broccoli, sundried tomatoes and olives in a light garlic tomato cream sauce. Served with fresh parmesan and garlic bread.</p></div><span class="item-price">see board</span></div>
+    <div class="menu-item"><div class="item-info"><h4>Freshly Made Sandwiches &amp; Toasties</h4><p>On brown, white, gluten-free or low calorie bread. Served with a garnish of salad or fries. Ask your server.</p></div><span class="item-price">see board</span></div>
+    <div class="menu-item"><div class="item-info"><h4>Quiche of the Day</h4><p>Baked fresh every day. Served with salad or fries or half and half. See our blackboards.</p></div><span class="item-price">see board</span></div>
     </div>
   </div>
 
-  <!-- DRINKS & BAKES -->
+  <!-- BAKES & TEA -->
   <div class="menu-panel" id="tab-bakes">
     <div class="menu-col">
-      <div class="menu-subsection-label">Freshly Made Sandwiches & Toasties</div>
-      <div class="menu-item">
-        <div class="item-info">
-          <h4>Freshly Made Sandwich or Toastie</h4>
-          <p>On brown, white, gluten-free or low calorie bread or slimbos — served with a garnish of salad or fries</p>
-        </div>
-        <span class="item-price">see board</span>
-      </div>
-      <div class="menu-subsection-label" style="margin-top:1.5rem;">Beverages</div>
-      <div class="menu-item">
-        <div class="item-info"><h4>Pot of Tea / Person</h4><p>Special & herbal teas also available</p></div>
-        <span class="item-price">—</span>
-      </div>
-      <div class="menu-item">
-        <div class="item-info"><h4>Freshly Brewed Coffee</h4></div>
-        <span class="item-price">—</span>
-      </div>
-      <div class="menu-item">
-        <div class="item-info"><h4>White Coffee</h4></div>
-        <span class="item-price">—</span>
-      </div>
-      <div class="menu-item">
-        <div class="item-info"><h4>Americano</h4></div>
-        <span class="item-price">—</span>
-      </div>
-      <div class="menu-item">
-        <div class="item-info"><h4>Espresso — Double Shot</h4></div>
-        <span class="item-price">—</span>
-      </div>
-      <div class="menu-item">
-        <div class="item-info"><h4>Cappuccino — Double Shot</h4></div>
-        <span class="item-price">—</span>
-      </div>
-      <div class="menu-item">
-        <div class="item-info"><h4>Latte — Double Shot</h4></div>
-        <span class="item-price">—</span>
-      </div>
-      <div class="menu-item">
-        <div class="item-info"><h4>Flat White — Double Shot</h4></div>
-        <span class="item-price">—</span>
-      </div>
-      <div class="menu-item">
-        <div class="item-info"><h4>Flavoured Coffee / Mocha</h4></div>
-        <span class="item-price">—</span>
-      </div>
-      <div class="menu-item">
-        <div class="item-info"><h4>Iced Coffee</h4></div>
-        <span class="item-price">—</span>
-      </div>
-      <div class="menu-item">
-        <div class="item-info"><h4>Hot Chocolate</h4><p>Alternative milks available</p></div>
-        <span class="item-price">—</span>
-      </div>
+    <div class="menu-item"><div class="item-info"><h4>Butter Scones <em class="menu-tag">V</em></h4><p>Served with our own jam and cream.</p></div><span class="item-price">€3.20</span></div>
+    <div class="menu-item"><div class="item-info"><h4>Homemade Cake of the Day</h4><p>Ask your server what's fresh from the oven today.</p></div><span class="item-price">see board</span></div>
+    <div class="menu-item"><div class="item-info"><h4>Franck's Sourdough Toast <em class="menu-tag">V</em></h4><p>With homemade jam or honey.</p></div><span class="item-price">€2.50</span></div>
     </div>
     <div class="menu-col">
-      <div class="menu-subsection-label">Cold Drinks</div>
-      <div class="menu-item">
-        <div class="item-info"><h4>Tropicana Freshly Squeezed Orange Juice</h4></div>
-        <span class="item-price">—</span>
-      </div>
-      <div class="menu-item">
-        <div class="item-info"><h4>Cans — Coke, Diet Coke, 7UP, Club Orange</h4></div>
-        <span class="item-price">—</span>
-      </div>
-      <div class="menu-item">
-        <div class="item-info"><h4>Apple Juice / Still or Sparkling Water</h4></div>
-        <span class="item-price">—</span>
-      </div>
-      <div class="menu-item">
-        <div class="item-info"><h4>Milk / Kid's Juice</h4></div>
-        <span class="item-price">—</span>
-      </div>
-      <div class="menu-item">
-        <div class="item-info"><h4>Irish Coffee</h4></div>
-        <span class="item-price">—</span>
-      </div>
-      <div class="menu-item">
-        <div class="item-info"><h4>¼ Bottle of Wine</h4></div>
-        <span class="item-price">—</span>
-      </div>
-      <div class="menu-subsection-label" style="margin-top:1.5rem;">Good to Know</div>
-      <div class="menu-item" style="border:none; padding-top:0;">
-        <div class="item-info">
-          <p style="line-height:1.9; font-size:0.82rem; color:var(--muted);">
-            We accept credit cards and debit cards. All prices include government VAT.<br><br>
-            Takeaway service available. Gift cards available.<br><br>
-            Tips and gratuities are very much appreciated and are divided equally among all our staff.
-          </p>
-        </div>
-      </div>
+    <div class="menu-item"><div class="item-info"><h4>Apple Pie</h4><p>Made fresh in the Blueberry kitchen.</p></div><span class="item-price">see board</span></div>
+    <div class="menu-item"><div class="item-info"><h4>Blueberry Pie</h4><p>Made fresh in the Blueberry kitchen.</p></div><span class="item-price">see board</span></div>
+    <div class="menu-item"><div class="item-info"><h4>Chocolate Steam Pudding</h4><p>Made fresh in the Blueberry kitchen.</p></div><span class="item-price">see board</span></div>
     </div>
   </div>
-
-  <!-- DAILY SPECIALS -->
-  <div class="menu-panel" id="tab-specials">
-    <div class="menu-col">
-      <div class="menu-item" style="border:none; padding-top:0; padding-bottom:2rem;">
-        <div class="item-info">
-          <p style="font-size:1rem; font-family:'Cormorant Garamond',serif; font-style:italic; color:var(--blueberry-deep); line-height:1.8;">
-            Our daily specials change every day and are written on the blackboards at the front of the restaurant. Ask your server for today's selection.
-          </p>
-        </div>
-      </div>
-      <div class="menu-item">
-        <div class="item-info">
-          <h4>Soup of the Day</h4>
-          <p>Always homemade, always seasonal — see blackboard</p>
-        </div>
-        <span class="item-price">see board</span>
-      </div>
-      <div class="menu-item">
-        <div class="item-info">
-          <h4>Hot Special of the Day</h4>
-          <p>Could be lamb stew, roast chicken, pasta, fish — see blackboard</p>
-        </div>
-        <span class="item-price">see board</span>
-      </div>
-      <div class="menu-item">
-        <div class="item-info">
-          <h4>Quiche of the Day</h4>
-          <p>Baked fresh every morning — served with salad or fries</p>
-        </div>
-        <span class="item-price">see board</span>
-      </div>
-    </div>
-    <div class="menu-col">
-      <div class="menu-item">
-        <div class="item-info">
-          <h4>Dessert of the Day</h4>
-          <p>All desserts made in-house — see blackboard for today's selection</p>
-        </div>
-        <span class="item-price">see board</span>
-      </div>
-      <p class="menu-note">Daily specials are served all day. Pop your head in and check the blackboards at the entrance — there's always something worth trying.</p>
-    </div>
-  </div>
-
-  <!-- KIDS: Little Gourmet -->
-  <div class="menu-panel" id="tab-kids">
-    <div class="menu-col">
-      <div class="menu-subsection-label">Little Gourmet Menu</div>
-      <div class="menu-item">
-        <div class="item-info">
-          <h4>Home-made Soup and Spuds</h4>
-        </div>
-        <span class="item-price">€3.95</span>
-      </div>
-      <div class="menu-item">
-        <div class="item-info">
-          <h4>Spuds and Gravy</h4>
-        </div>
-        <span class="item-price">€3.95</span>
-      </div>
-      <div class="menu-item">
-        <div class="item-info">
-          <h4>Kids' Pasta Special</h4>
-        </div>
-        <span class="item-price">€7.95</span>
-      </div>
-      <div class="menu-item">
-        <div class="item-info">
-          <h4>Breast of Chicken</h4>
-          <p>With mashed potato, fresh vegetables and gravy</p>
-        </div>
-        <span class="item-price">€7.95</span>
-      </div>
-      <div class="menu-item">
-        <div class="item-info">
-          <h4>Chicken Nuggets</h4>
-          <p>100% chicken, with vegetables and rice, pasta or chips</p>
-        </div>
-        <span class="item-price">€5.95</span>
-      </div>
-    </div>
-    <div class="menu-col">
-      <div class="menu-subsection-label">&nbsp;</div>
-      <div class="menu-item">
-        <div class="item-info">
-          <h4>Irish Pork Sausages</h4>
-          <p>With vegetables and rice, pasta or chips</p>
-        </div>
-        <span class="item-price">€5.95</span>
-      </div>
-      <div class="menu-item">
-        <div class="item-info">
-          <h4>Cod Fish Fingers</h4>
-          <p>With vegetables and rice, pasta, potato or chips</p>
-        </div>
-        <span class="item-price">€5.95</span>
-      </div>
-      <div class="menu-item">
-        <div class="item-info">
-          <h4>Fresh Vegetables</h4>
-          <p>With rice, pasta or chips</p>
-        </div>
-        <span class="item-price">€4.95</span>
-      </div>
-      <div class="menu-item">
-        <div class="item-info">
-          <h4>Peanut Butter, Nutella or Banana Sandwich</h4>
-        </div>
-        <span class="item-price">€3.50</span>
-      </div>
-      <p class="menu-note">Children are very welcome at The Blueberry. High chairs available. Please ask your server about allergens in any dish.</p>
-    </div>
-  </div>
-  <div class="allergen-disclaimer">
-    <div class="allergen-inner">
-      <span class="allergen-icon">⚠</span>
-      <p>
-        <strong>Allergen Information</strong> — Our dishes are prepared in a kitchen where allergens including gluten, nuts, dairy, eggs, fish, crustaceans, soya, celery, mustard, sesame, sulphur dioxide, lupin and molluscs are present. If you have a food allergy, intolerance or dietary requirement, please inform your server before ordering and we will do our very best to accommodate you. Full allergen details are available on request.
-      </p>
-    </div>
-  </div>
+  <p class="menu-note" style="margin-top:2rem;">All our meat &amp; fish are purchased from local suppliers. All our meat is 100% Irish and traceable. Gluten-free options available, just ask your server.</p>
 </section>
 <section class="gallery-section" id="gallery">
   <div class="gallery-grid">
@@ -1690,8 +1220,8 @@
 <div class="info-strip">
   <div class="info-cell">
     <p class="cell-label">Opening Hours</p>
-    <h3>Monday – Saturday</h3>
-    <p>9:00am – 6:00pm<br>Closed Sundays</p>
+    <h3>Monday to Saturday</h3>
+    <p>9:00am to 6:00pm<br>Closed Sundays</p>
   </div>
   <div class="info-cell">
     <p class="cell-label">Find Us</p>
@@ -1706,23 +1236,6 @@
   </div>
 </div>
 
-<!-- MEET BRIAN -->
-<section class="brian-section">
-  <div class="brian-text">
-    <h2>Meet <em>Brian</em></h2>
-    <p>Brian Gallagher has been the heart and soul of The Blueberry since he and his wife Ruperta opened the doors in 1993. Over thirty years on, the same warmth, the same homemade recipes, and the same commitment to quality that started it all are still very much alive.</p>
-    <p>We were delighted to welcome the team from Java Republic to Castle Street to hear a little more of our story.</p>
-    <p class="brian-credit">In partnership with Java Republic</p>
-  </div>
-  <div class="brian-video-wrap">
-    <video
-      src="brian-video.mp4"
-      playsinline
-      controls
-      preload="metadata"
-    ></video>
-  </div>
-</section>
 
 <!-- TESTIMONIALS CAROUSEL -->
 <section class="testimonials" id="reviews">
@@ -1740,64 +1253,36 @@
 
       <div class="carousel-slide">
         <div class="review-card featured">
-          <p class="review-text">"We went to the Blueberry three times while in Donegal. The food, service and staff were amazing. The scones, jam and cream are incredible. We loved the quaint atmosphere. Kid friendly too — highly recommend."</p>
-          <p class="review-author">— Amanda B.</p>
+          <p class="review-text">"We purposely visited this wee cafe/restaurant after reading other reviews, with the some purpose of getting a cooked breakfast. We were not disappointed. The welcome was warm, the service was friendly and the 'Donegal breakfast' was wonderful. The place is small but very popular and we got there around 10a.m. but soon after we arrived the place was near in at full capacity. The menu extended way beyond a cooked breakfast so will cater for most tastes. Definitely recommend a visit if in the vicinity."</p>
+          <p class="review-author">TripAdvisor Guest</p>
         </div>
       </div>
 
       <div class="carousel-slide">
         <div class="review-card featured">
-          <p class="review-text">"Lovely restaurant. Great food, lovely staff. People living in Donegal are the nicest people in the world."</p>
-          <p class="review-author">— Yvonne M.</p>
+          <p class="review-text">"5 stars across the board, the staff are all incredibly friendly and helpful, lots, if not most of, the menu can be made gluten free. The special of the day Caesar salad with chargrilled chicken was phenomenal!"</p>
+          <p class="review-author">TripAdvisor Guest</p>
         </div>
       </div>
 
       <div class="carousel-slide">
         <div class="review-card featured">
-          <p class="review-text">"Seated and served quickly despite a long queue. Staff were highly organised and friendly — gave us the kids menu but also additional options in case anything didn't suit our needs."</p>
-          <p class="review-author">— B. O.</p>
+          <p class="review-text">"The staff were friendly, attentive, and warm throughout, even though the café was busy. It's the kind of service that makes you want to return. If you're in Donegal Town and looking for a cosy spot with good food, great coffee, and a lovely atmosphere, The Blueberry Room is absolutely worth a visit. We'll definitely be back."</p>
+          <p class="review-author">TripAdvisor Guest</p>
         </div>
       </div>
 
       <div class="carousel-slide">
         <div class="review-card featured">
-          <p class="review-text">"Anytime I'm home from Spain I make the effort to visit. Usually busy but we always get a table within five minutes. Super service, friendly and efficient staff, amazing home-cooked food and delicious desserts. Very cosy atmosphere — you won't regret popping in."</p>
-          <p class="review-author">— Colin C.</p>
+          <p class="review-text">"We stopped into The Blueberry Room recently and had such a lovely experience. The café has a bright, calming atmosphere, and the seating is genuinely lovely, comfortable, well laid out, and perfect for settling in. The whole place has a great vibe, relaxed but lively enough to feel welcoming."</p>
+          <p class="review-author">TripAdvisor Guest</p>
         </div>
       </div>
 
       <div class="carousel-slide">
         <div class="review-card featured">
-          <p class="review-text">"An incredible find in Donegal Town. The staff are unbelievably attentive and the food is just as unique as the decor. The scones and pies are a must."</p>
-          <p class="review-author">— Noel M.</p>
-        </div>
-      </div>
-
-      <div class="carousel-slide">
-        <div class="review-card featured">
-          <p class="review-text">"A cosy spot with a warm, welcoming atmosphere and friendly staff. Excellent breakfast options and a delightful variety of cakes and scones. Thank you to the entire team for a fantastic experience!"</p>
-          <p class="review-author">— J. J.</p>
-        </div>
-      </div>
-
-      <div class="carousel-slide">
-        <div class="review-card featured">
-          <p class="review-text">"Absolutely delighted by my experience. The food is delicious, the staff are very friendly, and the desserts were nothing short of incredible. A must-visit for anyone seeking an amazing dining experience."</p>
-          <p class="review-author">— Gabriel P.</p>
-        </div>
-      </div>
-
-      <div class="carousel-slide">
-        <div class="review-card featured">
-          <p class="review-text">"Really good food. A lovely breakfast with gorgeous roasted potatoes, and a very good homemade lunch too. Very friendly staff throughout."</p>
-          <p class="review-author">— Martin McG.</p>
-        </div>
-      </div>
-
-      <div class="carousel-slide">
-        <div class="review-card featured">
-          <p class="review-text">"Incredible restaurant with great food and service!"</p>
-          <p class="review-author">— Shane H.</p>
+          <p class="review-text">"We came for dessert after having brunch. We should have come here straight instead as they offer good variety of food. Good thing everything is double shot specially when you just came from a long drive. Suggest a choice of vanilla or plain bainne ice cream on the side of the steamed chocolate pudding."</p>
+          <p class="review-author">TripAdvisor Guest</p>
         </div>
       </div>
 
@@ -1812,12 +1297,12 @@
   <div class="location-text">
     <p class="label">Visit Us</p>
     <h2>In the heart of<br><em>Donegal Town</em></h2>
-    <p>You'll find us on Castle Street, just off The Diamond — one of the most charming corners of Donegal Town, with the historic castle a short stroll away.</p>
+    <p>You'll find us on Castle Street, just off The Diamond, one of the most charming corners of Donegal Town, with the historic castle a short stroll away.</p>
     <p>We have outdoor pavement tables for sunny days, and our warm, window-lit interior is the perfect refuge when the Donegal weather does what it does.</p>
     <div class="address-block">
       <p>Castle Street, Donegal Town, Co. Donegal, F94 AH75</p>
       <p style="margin-top:0.4rem;"><a href="tel:+353749722933" style="color: var(--blueberry); text-decoration:none;">+353 74 972 2933</a></p>
-      <p style="margin-top: 1.5rem; font-size: 0.78rem; color: var(--muted);">Monday – Saturday: 9:00am – 6:00pm · Closed Sundays</p>
+      <p style="margin-top: 1.5rem; font-size: 0.78rem; color: var(--muted);">Monday to Saturday: 9:00am - 6:00pm · Closed Sundays</p>
     </div>
   </div>
   <a href="https://maps.google.com/?q=The+Blueberry+Tea+Room,+Castle+Street,+Donegal+Town,+F94+AH75" target="_blank" class="map-placeholder" id="mapPlaceholder" aria-label="Open in Google Maps">
@@ -1851,7 +1336,6 @@
       <h5>Visit</h5>
       <ul>
         <li><a href="#visit">Find Us</a></li>
-        <li><a href="#about">Our Story</a></li>
         <li><a href="#gallery">Gallery</a></li>
       </ul>
     </div>
@@ -1865,7 +1349,7 @@
     </div>
   </div>
   <div class="footer-bottom">
-    <p>© 2025 The Blueberry Tearooms. Castle Street, Donegal Town, Co. Donegal · F94 AH75</p>
+    <p>© 2026 The Blueberry Tearooms. Castle Street, Donegal Town, Co. Donegal · F94 AH75</p>
     <div class="footer-social">
       <a href="https://www.instagram.com/theblueberrytearooms/" target="_blank">Instagram</a>
       <a href="https://www.tripadvisor.ie/Restaurant_Review-g186602-d1381374-Reviews-The_Blueberry_Tea_Room-Donegal_Town_County_Donegal.html" target="_blank">TripAdvisor</a>
@@ -1881,8 +1365,11 @@
   const nav = document.getElementById('nav');
   const heroBg = document.getElementById('heroBg');
   function updateHeroParallax() {
+    if (!heroBg) return;
     const scrollY = window.scrollY;
-    const heroH = document.getElementById('hero').offsetHeight;
+    const heroEl = document.getElementById('hero');
+    if (!heroEl) return;
+    const heroH = heroEl.offsetHeight;
     const progress = Math.min(scrollY / heroH, 1);
     const scale = 1 + (0.12 * (1 - progress));
     heroBg.style.transform = 'scale(' + scale + ')';
@@ -1950,25 +1437,25 @@
   function toggleAccordion(id, btn) {
     const body = document.getElementById(id);
     const isOpen = body.classList.contains('open');
-    // Close all
     document.querySelectorAll('.accordion-body').forEach(b => b.classList.remove('open'));
     document.querySelectorAll('.accordion-trigger').forEach(b => b.classList.remove('active'));
-    // Open clicked if it was closed
     if (!isOpen) {
       body.classList.add('open');
       btn.classList.add('active');
     }
   }
 
-  // Switch between tabs and accordion — accordion on all screen sizes
+  // Show tab layout
   function handleMenuMode() {
     const tabs = document.getElementById('menuTabs');
-    const accordion = document.getElementById('menuAccordion');
-    const panels = document.querySelectorAll('.menu-panel');
-    tabs.style.display = 'none';
-    accordion.style.display = 'block';
-    panels.forEach(p => p.style.display = 'none');
-    initAccordion();
+    if (tabs) tabs.style.display = 'flex';
+    // Ensure the first panel is active
+    const firstPanel = document.querySelector('.menu-panel');
+    const firstTab = document.querySelector('.menu-tab');
+    if (firstPanel && !document.querySelector('.menu-panel.active')) {
+      firstPanel.classList.add('active');
+      if (firstTab) firstTab.classList.add('active');
+    }
   }
 
   // Auto-pause video when scrolled out of view
@@ -1998,24 +1485,27 @@
   const hamburger = document.getElementById('hamburger');
   const mobileMenu = document.getElementById('mobileMenu');
   const mobileClose = document.getElementById('mobileClose');
-  hamburger.addEventListener('click', () => mobileMenu.classList.add('open'));
-  mobileClose.addEventListener('click', () => mobileMenu.classList.remove('open'));
+  if (hamburger) hamburger.addEventListener('click', () => mobileMenu && mobileMenu.classList.add('open'));
+  if (mobileClose) mobileClose.addEventListener('click', () => mobileMenu && mobileMenu.classList.remove('open'));
   function closeMobile() { mobileMenu.classList.remove('open'); }
 
   // CAROUSEL
   (function() {
     const track = document.getElementById('carTrack');
     const dotsContainer = document.getElementById('carDots');
+    if (!track || !dotsContainer) return;
 
     const slides = track.querySelectorAll('.carousel-slide');
     let current = 0;
-    let autoTimer;
+    let autoInterval = null;
+    let resumeTimeout = null;
+    let userInteracted = false;
 
     slides.forEach((_, i) => {
       const dot = document.createElement('button');
       dot.className = 'carousel-dot' + (i === 0 ? ' active' : '');
       dot.setAttribute('aria-label', 'Review ' + (i + 1));
-      dot.addEventListener('click', () => goTo(i));
+      dot.addEventListener('click', () => { onUserInteract(); goTo(i); });
       dotsContainer.appendChild(dot);
     });
 
@@ -2025,12 +1515,27 @@
       dotsContainer.querySelectorAll('.carousel-dot').forEach((d, i) => {
         d.classList.toggle('active', i === current);
       });
-      resetAuto();
     }
 
-    function resetAuto() {
-      clearInterval(autoTimer);
-      autoTimer = setInterval(() => goTo(current + 1), 5500);
+    function startAuto() {
+      clearInterval(autoInterval);
+      autoInterval = setInterval(() => goTo(current + 1), 5500);
+    }
+
+    function stopAuto() {
+      clearInterval(autoInterval);
+      autoInterval = null;
+    }
+
+    function onUserInteract() {
+      userInteracted = true;
+      stopAuto();
+      clearTimeout(resumeTimeout);
+      // Resume auto-rotation from current position after 4 seconds of inactivity
+      resumeTimeout = setTimeout(() => {
+        userInteracted = false;
+        startAuto();
+      }, 4000);
     }
 
     // Touch/swipe with momentum
@@ -2039,6 +1544,7 @@
     track.addEventListener('touchstart', e => {
       startX = e.touches[0].clientX;
       startTime = Date.now();
+      onUserInteract();
     }, { passive: true });
     track.addEventListener('touchend', e => {
       const diff = startX - e.changedTouches[0].clientX;
@@ -2048,7 +1554,18 @@
       if (isFlick || isSwipe) goTo(diff > 0 ? current + 1 : current - 1);
     }, { passive: true });
 
-    resetAuto();
+    // Mouse drag support
+    let mouseStartX = 0;
+    track.addEventListener('mousedown', e => {
+      mouseStartX = e.clientX;
+      onUserInteract();
+    });
+    track.addEventListener('mouseup', e => {
+      const diff = mouseStartX - e.clientX;
+      if (Math.abs(diff) > 50) goTo(diff > 0 ? current + 1 : current - 1);
+    });
+
+    startAuto();
   })();
 
   // ── UNIFIED SCROLL HANDLER ──
@@ -2059,7 +1576,7 @@
     if (heroScrollCue) heroScrollCue.style.opacity = scrollY > 80 ? '0' : '';
 
     // Nav scrolled
-    nav.classList.toggle('scrolled', scrollY > 60);
+    if (nav) nav.classList.toggle('scrolled', scrollY > 60);
 
     // Parallax
     updateParallax();
@@ -2068,6 +1585,29 @@
   window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('resize', updateParallax, { passive: true });
   onScroll();
+
+  // LOADING SCREEN
+  (function() {
+    const loader = document.getElementById('page-loader');
+    if (!loader) return;
+    let hidden = false;
+    function hideLoader() {
+      if (hidden) return;
+      hidden = true;
+      loader.classList.add('loaded');
+    }
+    // Hard cap: always gone after 1.5s no matter what
+    setTimeout(hideLoader, 1500);
+    // Fire early if everything loads cleanly
+    window.addEventListener('load', function() {
+      setTimeout(hideLoader, 200);
+    });
+    // Fallback: once DOM is ready, hide after a short delay
+    document.addEventListener('DOMContentLoaded', function() {
+      setTimeout(hideLoader, 1200);
+    });
+  })();
 </script>
+
 </body>
 </html>
